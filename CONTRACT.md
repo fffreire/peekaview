@@ -1,7 +1,7 @@
 # Scene contract (baby high-contrast player)
 
 Audience: a 3-month-old baby watching a laptop/TV screen while a parent works.
-The engine (engine.html) shuffles scenes, plays each ~50 s, fades through black between them.
+The engine (engine.html) shuffles scenes, plays each for 35 s (capped at 40 s), fades through black between them.
 
 ## How to write a scene file
 One plain JS file in scenes/, no imports, no modules. Register each scene:
@@ -12,7 +12,7 @@ One plain JS file in scenes/, no imports, no modules. Register each scene:
   SCENES.push({
     id: 'trex-walk',          // unique kebab-case, prefix with your group letter: 'b-trex-walk'
     name: 'T-rex walk',
-    duration: 50,              // seconds, 40-60
+    duration: 35,              // seconds, optional; default 35, capped at 40
     setup(w, h) { return { /* state, recomputed on resize */ }; },
     draw(ctx, t, w, h, s) {    // t = seconds since scene start; w,h = CSS px; ctx already scaled for DPR
       B.bg(ctx, w, h, B.WHITE);
@@ -38,7 +38,7 @@ rng(seed) (deterministic random -> () => 0..1). Never use Math.random in draw (f
 - Animals/dinosaurs: bold solid silhouettes built from simple shapes (ellipses, rounded rects, triangles),
   black on white or white on black, with a big high-contrast eye (faces/eyes hold attention). Cute, friendly, never scary (no teeth-baring).
 - Motion: slow and smooth. Max travel speed ~ 0.12 * w per second. Rotation <= 20 deg/s. Use sine easing.
-  Gentle bobbing/breathing/blinking is ideal. The scene should evolve during its 50 s (e.g. enter, do 2-3 slow actions, exit).
+  Gentle bobbing/breathing/blinking is ideal. The scene should evolve during its 35 s (e.g. enter, do 2-3 slow actions, exit).
 - NO flashing: never invert/alternate large areas of the screen faster than once every 3 s; any big
   light/dark change must be a crossfade or slide of >= 1 s. No strobing stripes moving fast (stripe motion <= 1 stripe width per second).
 - No text, no numbers on screen.
@@ -49,4 +49,3 @@ rng(seed) (deterministic random -> () => 0..1). Never use Math.random in draw (f
 ## Checking your work
 - `node --check scenes/<file>.js` must pass.
 - `python3 build.py` then open `index.html?scene=<id>&autostart` to preview one scene (pinned, no timer).
-  Do NOT use the browser yourself unless told; the lead will check visually.

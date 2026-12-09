@@ -71,6 +71,10 @@ If the voice mispronounces the name, pass a phonetic spelling with `--say` (for 
 
 Each line is recorded in a female (`af_heart`) and a male (`am_onyx`) voice, and the player alternates between them.
 
+## Contributing
+
+See CONTRIBUTING.md. Every pull request needs the maintainer's approval, and the privacy rules there are strict.
+
 ## License
 
 MIT
