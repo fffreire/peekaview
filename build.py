@@ -1,4 +1,4 @@
-import json, pathlib
+import base64, json, pathlib
 root = pathlib.Path(__file__).parent
 engine = (root / "engine.html").read_text()
 parts = []
@@ -11,7 +11,7 @@ if man.exists():
 music = sorted(p.relative_to(root).as_posix() for p in (root / "music").glob("*.mp3"))
 if music:
     html = html.replace("<!-- MUSIC -->", "<script>window.MUSIC = " + json.dumps(music) + ";</script>")
-sounds = {p.stem: p.relative_to(root).as_posix() for p in sorted((root / "sounds").glob("*.mp3"))}
+sounds = {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted((root / "sounds").glob("*.mp3"))}
 if sounds:
     html = html.replace("<!-- SOUNDS -->", "<script>window.SOUNDS = " + json.dumps(sounds) + ";</script>")
 (root / "index.html").write_text(html)
