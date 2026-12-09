@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the code. Audio files in music/ keep their own licenses;
-see music/CREDITS.md.
+This license covers the code. Audio files in music/ and sounds/ keep their own
+licenses; see music/CREDITS.md and sounds/CREDITS.md.
