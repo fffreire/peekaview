@@ -83,7 +83,7 @@ All four tracks are CC0 (public domain) from OpenGameArt. Titles, authors and so
 
 ## Sounds
 
-Nine scenes have a short, real recorded sound (owl, cat, elephant, whale, fish bubbles, octopus bubbles, a toy car horn, and baby chicks for the baby dinosaurs). Each plays twice per scene, never over a voice line, and the music ducks while it plays. Every sound is 1 to 3 seconds, filtered, faded, and normalized to about -24 LUFS or quieter (true peak -8 dB or lower), then played at volume 0.6, so it stays under the voice lines. Turn them off with the "Animal sounds" checkbox, the S key or `?sounds=0`.
+Nine scenes have a short, real recorded sound (owl, cat, elephant, whale, fish bubbles, octopus bubbles, a toy car horn, and baby chicks for the baby dinosaurs). Each plays twice per scene, never over a voice line, and the music ducks while it plays. Every sound is 1 to 3 seconds, filtered, faded, and normalized to about -24.5 LUFS (true peak -7 dB or lower), then played through Web Audio at gain 0.8 (about -26.5 LUFS), a few dB under the voice lines. `build.py` embeds the sounds in `index.html` so they play without media elements, which Safari would otherwise block. Turn them off with the "Animal sounds" checkbox, the S key or `?sounds=0`.
 
 All sounds are CC0 from Freesound and Wikimedia Commons. Titles, authors and sources are in `sounds/CREDITS.md`.
 

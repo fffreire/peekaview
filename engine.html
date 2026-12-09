@@ -107,23 +107,49 @@ window.BABY = (function () {
     say(id);
   }
 
+  let actx = null;
+  function audioCtx() {
+    if (!actx) {
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { console.warn('audio', e); }
+    }
+    if (actx && actx.state === 'suspended' && !paused) actx.resume();
+    return actx;
+  }
+
   const SOUNDS = window.SOUNDS || {};
-  const sfx = new Audio();
-  sfx.volume = 0.6;
-  let soundsOn = params.get('sounds') !== '0', soundTimes = [];
+  const SOUND_GAIN = 0.8;
+  const sfxBuffers = {};
+  let soundsOn = params.get('sounds') !== '0', soundTimes = [], sfxBus = null, sfxPlaying = 0;
+  function soundsLoad() {
+    const ctx = audioCtx();
+    if (!ctx || sfxBus) return;
+    sfxBus = ctx.createGain();
+    sfxBus.gain.value = SOUND_GAIN;
+    sfxBus.connect(ctx.destination);
+    for (const [id, b64] of Object.entries(SOUNDS)) {
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      ctx.decodeAudioData(bytes.buffer, buf => { sfxBuffers[id] = buf; }, e => console.warn('sound', id, e));
+    }
+  }
   function playSound(id) {
-    if (!soundsOn || !SOUNDS[id]) return;
-    sfx.src = SOUNDS[id];
-    sfx.play().catch(e => console.warn('sound', e));
+    if (!soundsOn || !sfxBuffers[id] || !actx) return;
+    const src = actx.createBufferSource();
+    src.buffer = sfxBuffers[id];
+    src.connect(sfxBus);
+    src.onended = () => { sfxPlaying--; musicLevel(); };
+    sfxPlaying++;
+    musicLevel();
+    src.start();
   }
 
   const MUSIC = window.MUSIC || [];
   const MUSIC_GAIN = 0.12, MUSIC_DUCK = 0.5, MUSIC_XF = 4;
-  let musicOn = params.get('music') !== '0', mctx = null, mbus = null, mtracks = [], mcur = -1, mqueue = [];
+  let musicOn = params.get('music') !== '0', mbus = null, mtracks = [], mcur = -1, mqueue = [];
   function musicStart() {
-    if (!MUSIC.length || !musicOn || mctx) return;
+    if (!MUSIC.length || !musicOn || mbus || !audioCtx()) return;
     try {
-      mctx = new (window.AudioContext || window.webkitAudioContext)();
+      const mctx = actx;
       mbus = mctx.createGain();
       mbus.gain.value = 0;
       mbus.connect(mctx.destination);
@@ -138,12 +164,15 @@ window.BABY = (function () {
         el.addEventListener('ended', () => { if (mine()) musicNext(); });
         return { el, g };
       });
+      const spare = mtracks[1].el;
+      spare.src = MUSIC[0];
+      spare.play().then(() => { if (mtracks[mcur].el !== spare) spare.pause(); }, () => {});
       musicNext();
       musicLevel();
     } catch (e) { console.warn('music', e); }
   }
   function musicNext() {
-    const T = mctx.currentTime;
+    const T = actx.currentTime;
     const old = mtracks[mcur];
     if (!mqueue.length) {
       mqueue = shuffle(MUSIC.slice());
@@ -160,10 +189,10 @@ window.BABY = (function () {
   }
   function musicLevel() {
     if (!mbus) return;
-    const target = !musicOn || resting ? 0 : MUSIC_GAIN * (audio.paused && sfx.paused ? 1 : MUSIC_DUCK);
-    mbus.gain.setTargetAtTime(target, mctx.currentTime, resting ? 3 : 0.15);
+    const target = !musicOn || resting ? 0 : MUSIC_GAIN * (audio.paused && !sfxPlaying ? 1 : MUSIC_DUCK);
+    mbus.gain.setTargetAtTime(target, actx.currentTime, resting ? 3 : 0.15);
   }
-  ['playing', 'pause', 'ended'].forEach(ev => { audio.addEventListener(ev, musicLevel); sfx.addEventListener(ev, musicLevel); });
+  ['playing', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, musicLevel));
 
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function now() { return performance.now() / 1000; }
@@ -224,7 +253,7 @@ window.BABY = (function () {
     if (t >= d && !pin) { load(idx + 1); return; }
     if (!saidScene && t > 2.5) { saidScene = true; say(scene.id); }
     if (!saidGeneral && t > d * 0.55) { saidGeneral = true; sayGeneral(); }
-    if (soundTimes.length && t > soundTimes[0] && audio.paused) { soundTimes.shift(); playSound(scene.id); }
+    if (soundTimes.length && t > soundTimes[0] && audio.paused && (!soundsOn || sfxBuffers[scene.id])) { soundTimes.shift(); playSound(scene.id); }
     ctx.save();
     try { scene.draw(ctx, t, w, h, state); }
     catch (e) { console.error('[scene draw]', scene.id, e); ctx.restore(); load(idx + 1); return; }
@@ -249,7 +278,9 @@ window.BABY = (function () {
     if (V && voiceOn) { say('g-hi'); }
     musicOn = document.getElementById('musicOn').checked;
     soundsOn = document.getElementById('soundsOn').checked;
+    audioCtx();
     musicStart();
+    soundsLoad();
     endAt = minutes > 0 ? now() + minutes * 60 : 0;
     order = buildOrder();
     load(0);
@@ -271,12 +302,12 @@ window.BABY = (function () {
     if (!running) return;
     if (e.key === 'ArrowRight') load(idx + 1);
     else if (e.key === 'ArrowLeft') load(idx - 1);
-    else if (e.key === ' ') { if (paused) { sceneStart += now() - pauseAt; paused = false; mctx?.resume(); } else { paused = true; pauseAt = now(); audio.pause(); sfx.pause(); mctx?.suspend(); } e.preventDefault(); }
+    else if (e.key === ' ') { if (paused) { sceneStart += now() - pauseAt; paused = false; actx?.resume(); } else { paused = true; pauseAt = now(); audio.pause(); actx?.suspend(); } e.preventDefault(); }
     else if (e.key === 'f' || e.key === 'F') fullscreen();
     else if (e.key === 'v' || e.key === 'V') { voiceOn = !voiceOn; if (!voiceOn) audio.pause(); }
     else if (e.key === 'm' || e.key === 'M') { musicOn = !musicOn; musicStart(); musicLevel(); }
-    else if (e.key === 's' || e.key === 'S') { soundsOn = !soundsOn; if (!soundsOn) sfx.pause(); }
-    if (mctx && mctx.state === 'suspended' && !paused) mctx.resume();
+    else if (e.key === 's' || e.key === 'S') { soundsOn = !soundsOn; soundsLoad(); }
+    if (actx && actx.state === 'suspended' && !paused) actx.resume();
   });
 
   if (!V) document.getElementById('voicebox').style.display = 'none';
