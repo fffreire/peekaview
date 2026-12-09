@@ -75,7 +75,7 @@ Each line is recorded in a female (`af_heart`) and a male (`am_onyx`) voice, and
 
 ## Contributing
 
-See CONTRIBUTING.md. Every pull request needs the maintainer's approval, and the privacy rules there are strict.
+Because peekaview is made for babies, every pull request is reviewed and approved by the maintainer before it merges, to keep it safe and free of tracking. See CONTRIBUTING.md for how to add a scene and the privacy rules.
 
 ## License
 

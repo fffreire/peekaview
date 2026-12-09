@@ -1,3 +1,5 @@
+Because peekaview is made for babies, the maintainer reviews and approves every pull request before it merges, for safety and privacy.
+
 ## What this changes
 
 ## Checklist

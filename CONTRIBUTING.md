@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This player is for babies, so every pull request is reviewed and approved by the maintainer before it is merged.
+Thanks for helping. Because peekaview is made for babies, every pull request is reviewed and approved by the maintainer before it merges, to keep it safe and free of tracking.
 
 ## Add a scene
 
