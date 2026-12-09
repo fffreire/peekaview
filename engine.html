@@ -31,7 +31,8 @@
     <button data-min="0">No limit</button>
   </div>
   <label id="voicebox" style="display:flex;gap:10px;align-items:center;font-size:17px;cursor:pointer"><input type="checkbox" id="voiceOn" checked style="width:22px;height:22px;accent-color:#000"> Soft voices</label>
-  <small>Keys: → next · ← previous · Space pause · V voices on/off · F fullscreen · Esc exit. Move the mouse to see the scene name. When the time is up, the screen settles to a dim resting picture.</small>
+  <label id="musicbox" style="display:flex;gap:10px;align-items:center;font-size:17px;cursor:pointer"><input type="checkbox" id="musicOn" checked style="width:22px;height:22px;accent-color:#000"> Quiet music</label>
+  <small>Keys: → next · ← previous · Space pause · V voices on/off · M music on/off · F fullscreen · Esc exit. Move the mouse to see the scene name. When the time is up, the screen settles to a dim resting picture.</small>
 </div>
 <div id="hud"></div>
 
@@ -64,6 +65,7 @@ window.BABY = (function () {
 </script>
 
 <!-- VOICE -->
+<!-- MUSIC -->
 <!-- SCENES -->
 
 <script>
@@ -102,6 +104,54 @@ window.BABY = (function () {
     lastGeneral = [id, ...lastGeneral].slice(0, 6);
     say(id);
   }
+
+  const MUSIC = window.MUSIC || [];
+  const MUSIC_GAIN = 0.12, MUSIC_DUCK = 0.5, MUSIC_XF = 4;
+  let musicOn = params.get('music') !== '0', mctx = null, mbus = null, mtracks = [], mcur = -1, mqueue = [];
+  function musicStart() {
+    if (!MUSIC.length || !musicOn || mctx) return;
+    try {
+      mctx = new (window.AudioContext || window.webkitAudioContext)();
+      mbus = mctx.createGain();
+      mbus.gain.value = 0;
+      mbus.connect(mctx.destination);
+      mtracks = [0, 1].map(() => {
+        const el = new Audio();
+        const g = mctx.createGain();
+        g.gain.value = 0;
+        mctx.createMediaElementSource(el).connect(g);
+        g.connect(mbus);
+        const mine = () => mtracks[mcur] && mtracks[mcur].el === el;
+        el.addEventListener('timeupdate', () => { if (mine() && el.duration - el.currentTime < MUSIC_XF) musicNext(); });
+        el.addEventListener('ended', () => { if (mine()) musicNext(); });
+        return { el, g };
+      });
+      musicNext();
+      musicLevel();
+    } catch (e) { console.warn('music', e); }
+  }
+  function musicNext() {
+    const T = mctx.currentTime;
+    const old = mtracks[mcur];
+    if (!mqueue.length) {
+      mqueue = shuffle(MUSIC.slice());
+      if (old && mqueue.length > 1 && old.el.src.endsWith(mqueue[0])) mqueue.push(mqueue.shift());
+    }
+    if (old) { old.g.gain.cancelScheduledValues(T); old.g.gain.setValueAtTime(old.g.gain.value, T); old.g.gain.linearRampToValueAtTime(0, T + MUSIC_XF); }
+    mcur = mcur === 0 ? 1 : 0;
+    const next = mtracks[mcur];
+    next.el.src = mqueue.shift();
+    next.g.gain.cancelScheduledValues(T);
+    next.g.gain.setValueAtTime(0, T);
+    next.g.gain.linearRampToValueAtTime(1, T + MUSIC_XF);
+    next.el.play().catch(e => console.warn('music', e));
+  }
+  function musicLevel() {
+    if (!mbus) return;
+    const target = !musicOn || resting ? 0 : MUSIC_GAIN * (audio.paused ? 1 : MUSIC_DUCK);
+    mbus.gain.setTargetAtTime(target, mctx.currentTime, resting ? 3 : 0.15);
+  }
+  ['playing', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, musicLevel));
 
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function now() { return performance.now() / 1000; }
@@ -152,7 +202,7 @@ window.BABY = (function () {
     if (!running) return;
     const T = now();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (endAt && T > endAt && !resting) { resting = true; say('g-sleepy'); }
+    if (endAt && T > endAt && !resting) { resting = true; musicLevel(); say('g-sleepy'); }
     if (resting) { restScene(T); return; }
     if (paused) return;
     const t = T - sceneStart;
@@ -182,6 +232,8 @@ window.BABY = (function () {
     running = true; resting = false;
     voiceOn = document.getElementById('voiceOn').checked;
     if (V && voiceOn) { say('g-hi'); }
+    musicOn = musicOn && document.getElementById('musicOn').checked;
+    musicStart();
     endAt = minutes > 0 ? now() + minutes * 60 : 0;
     order = buildOrder();
     load(0);
@@ -203,12 +255,16 @@ window.BABY = (function () {
     if (!running) return;
     if (e.key === 'ArrowRight') load(idx + 1);
     else if (e.key === 'ArrowLeft') load(idx - 1);
-    else if (e.key === ' ') { if (paused) { sceneStart += now() - pauseAt; paused = false; } else { paused = true; pauseAt = now(); audio.pause(); } e.preventDefault(); }
+    else if (e.key === ' ') { if (paused) { sceneStart += now() - pauseAt; paused = false; mctx?.resume(); } else { paused = true; pauseAt = now(); audio.pause(); mctx?.suspend(); } e.preventDefault(); }
     else if (e.key === 'f' || e.key === 'F') fullscreen();
     else if (e.key === 'v' || e.key === 'V') { voiceOn = !voiceOn; if (!voiceOn) audio.pause(); }
+    else if (e.key === 'm' || e.key === 'M') { musicOn = !musicOn; musicStart(); musicLevel(); }
+    if (mctx && mctx.state === 'suspended' && !paused) mctx.resume();
   });
 
   if (!V) document.getElementById('voicebox').style.display = 'none';
+  if (!MUSIC.length) document.getElementById('musicbox').style.display = 'none';
+  if (!musicOn) document.getElementById('musicOn').checked = false;
   resize();
   requestAnimationFrame(frame);
   if (params.get('autostart') !== null) begin(0);

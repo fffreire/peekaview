@@ -29,7 +29,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000/.
 
-Keys: right/left arrow next/previous scene, Space pause, V voices on/off, F fullscreen, Esc exit fullscreen.
+Keys: right/left arrow next/previous scene, Space pause, V voices on/off, M music on/off, F fullscreen, Esc exit fullscreen.
 
 URL parameters:
 
@@ -37,6 +37,7 @@ URL parameters:
 - `&autostart` skips the start screen.
 - `&dur=<seconds>` overrides how long each scene plays.
 - `&t=<seconds>` starts a pinned scene at that time.
+- `&music=0` turns the background music off.
 
 Example: http://localhost:8000/?scene=c-owl&autostart
 
@@ -73,10 +74,16 @@ If the voice mispronounces the name, pass a phonetic spelling with `--say` (for 
 
 Each line is recorded in a female (`af_heart`) and a male (`am_onyx`) voice, and the player alternates between them.
 
+## Music
+
+Quiet lullaby music (music box, bells, piano) plays under the visuals in a shuffled loop, with crossfades between tracks. It sits about 16 dB below the voice lines and drops another 6 dB while a voice line plays. Turn it off with the "Quiet music" checkbox, the M key or `?music=0`. Music needs the page served over http (as above or on GitHub Pages); opened as a local file, browsers keep it silent.
+
+All four tracks are CC0 (public domain) from OpenGameArt. Titles, authors and sources are in `music/CREDITS.md`.
+
 ## Contributing
 
 Because peekaview is made for babies, every pull request is reviewed and approved by the maintainer before it merges, to keep it safe and free of tracking. See CONTRIBUTING.md for how to add a scene and the privacy rules.
 
 ## License
 
-MIT
+The code is MIT. The music in `music/` keeps its own license (CC0, see `music/CREDITS.md`).
