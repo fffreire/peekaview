@@ -2,6 +2,8 @@
 
 High-contrast animated visuals for newborns. Open it on a TV or laptop, pick a session length, and it plays slow, bold scenes fullscreen: geometric patterns, cartoon dinosaurs, animals and friendly faces, with optional soft voice clips.
 
+peekaview is free and open source (MIT). Contributions are welcome; see CONTRIBUTING.md.
+
 Live demo: https://fffreire.github.io/peekaview/
 
 ## Why high contrast
