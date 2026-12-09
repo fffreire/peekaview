@@ -1,0 +1,12 @@
+import pathlib
+root = pathlib.Path(__file__).parent
+engine = (root / "engine.html").read_text()
+parts = []
+for f in sorted((root / "scenes").glob("*.js")):
+    parts.append(f"<script>\n/* {f.name} */\n{f.read_text()}\n</script>")
+html = engine.replace("<!-- SCENES -->", "\n".join(parts))
+man = root / "voice" / "clips" / "manifest.json"
+if man.exists():
+    html = html.replace("<!-- VOICE -->", "<script>window.VOICE = " + man.read_text().strip() + ";</script>")
+(root / "index.html").write_text(html)
+print("built index.html with", len(parts), "scene files")

@@ -1,0 +1,261 @@
+{
+  "clips": {
+    "g-hi": {
+      "f": "voice/clips/g-hi-f.mp3",
+      "m": "voice/clips/g-hi-m.mp3",
+      "dur": 1.33
+    },
+    "g-hello": {
+      "f": "voice/clips/g-hello-f.mp3",
+      "m": "voice/clips/g-hello-m.mp3",
+      "dur": 1.53
+    },
+    "g-how": {
+      "f": "voice/clips/g-how-f.mp3",
+      "m": "voice/clips/g-how-m.mp3",
+      "dur": 1.91
+    },
+    "g-love": {
+      "f": "voice/clips/g-love-f.mp3",
+      "m": "voice/clips/g-love-m.mp3",
+      "dur": 2.19
+    },
+    "g-good": {
+      "f": "voice/clips/g-good-f.mp3",
+      "m": "voice/clips/g-good-m.mp3",
+      "dur": 2.07
+    },
+    "g-look": {
+      "f": "voice/clips/g-look-f.mp3",
+      "m": "voice/clips/g-look-m.mp3",
+      "dur": 1.66
+    },
+    "g-wow": {
+      "f": "voice/clips/g-wow-f.mp3",
+      "m": "voice/clips/g-wow-m.mp3",
+      "dur": 1.9
+    },
+    "g-there": {
+      "f": "voice/clips/g-there-f.mp3",
+      "m": "voice/clips/g-there-m.mp3",
+      "dur": 1.96
+    },
+    "g-beautiful": {
+      "f": "voice/clips/g-beautiful-f.mp3",
+      "m": "voice/clips/g-beautiful-m.mp3",
+      "dur": 2.15
+    },
+    "g-smile": {
+      "f": "voice/clips/g-smile-f.mp3",
+      "m": "voice/clips/g-smile-m.mp3",
+      "dur": 2.08
+    },
+    "g-strong": {
+      "f": "voice/clips/g-strong-f.mp3",
+      "m": "voice/clips/g-strong-m.mp3",
+      "dur": 1.77
+    },
+    "g-slow": {
+      "f": "voice/clips/g-slow-f.mp3",
+      "m": "voice/clips/g-slow-m.mp3",
+      "dur": 2.24
+    },
+    "g-here": {
+      "f": "voice/clips/g-here-f.mp3",
+      "m": "voice/clips/g-here-m.mp3",
+      "dur": 2.14
+    },
+    "g-pretty": {
+      "f": "voice/clips/g-pretty-f.mp3",
+      "m": "voice/clips/g-pretty-m.mp3",
+      "dur": 1.42
+    },
+    "g-hey": {
+      "f": "voice/clips/g-hey-f.mp3",
+      "m": "voice/clips/g-hey-m.mp3",
+      "dur": 1.56
+    },
+    "g-sleepy": {
+      "f": "voice/clips/g-sleepy-f.mp3",
+      "m": "voice/clips/g-sleepy-m.mp3",
+      "dur": 2.68
+    },
+    "a-checker-breathe": {
+      "f": "voice/clips/a-checker-breathe-f.mp3",
+      "m": "voice/clips/a-checker-breathe-m.mp3",
+      "dur": 2.69
+    },
+    "a-bullseye": {
+      "f": "voice/clips/a-bullseye-f.mp3",
+      "m": "voice/clips/a-bullseye-m.mp3",
+      "dur": 2.37
+    },
+    "a-spiral": {
+      "f": "voice/clips/a-spiral-f.mp3",
+      "m": "voice/clips/a-spiral-m.mp3",
+      "dur": 2.33
+    },
+    "a-concentric-squares": {
+      "f": "voice/clips/a-concentric-squares-f.mp3",
+      "m": "voice/clips/a-concentric-squares-m.mp3",
+      "dur": 2.09
+    },
+    "a-dots-drift": {
+      "f": "voice/clips/a-dots-drift-f.mp3",
+      "m": "voice/clips/a-dots-drift-m.mp3",
+      "dur": 2.36
+    },
+    "a-zigzag": {
+      "f": "voice/clips/a-zigzag-f.mp3",
+      "m": "voice/clips/a-zigzag-m.mp3",
+      "dur": 2.04
+    },
+    "a-starburst": {
+      "f": "voice/clips/a-starburst-f.mp3",
+      "m": "voice/clips/a-starburst-m.mp3",
+      "dur": 2.5
+    },
+    "a-shape-parade": {
+      "f": "voice/clips/a-shape-parade-f.mp3",
+      "m": "voice/clips/a-shape-parade-m.mp3",
+      "dur": 3.54
+    },
+    "a-kaleidoscope": {
+      "f": "voice/clips/a-kaleidoscope-f.mp3",
+      "m": "voice/clips/a-kaleidoscope-m.mp3",
+      "dur": 2.14
+    },
+    "b-trex-walk": {
+      "f": "voice/clips/b-trex-walk-f.mp3",
+      "m": "voice/clips/b-trex-walk-m.mp3",
+      "dur": 2.89
+    },
+    "b-longneck": {
+      "f": "voice/clips/b-longneck-f.mp3",
+      "m": "voice/clips/b-longneck-m.mp3",
+      "dur": 2.53
+    },
+    "b-stegosaurus": {
+      "f": "voice/clips/b-stegosaurus-f.mp3",
+      "m": "voice/clips/b-stegosaurus-m.mp3",
+      "dur": 2.87
+    },
+    "b-triceratops": {
+      "f": "voice/clips/b-triceratops-f.mp3",
+      "m": "voice/clips/b-triceratops-m.mp3",
+      "dur": 2.71
+    },
+    "b-pterodactyl": {
+      "f": "voice/clips/b-pterodactyl-f.mp3",
+      "m": "voice/clips/b-pterodactyl-m.mp3",
+      "dur": 2.66
+    },
+    "b-egg-hatch": {
+      "f": "voice/clips/b-egg-hatch-f.mp3",
+      "m": "voice/clips/b-egg-hatch-m.mp3",
+      "dur": 3.16
+    },
+    "b-baby-bounce": {
+      "f": "voice/clips/b-baby-bounce-f.mp3",
+      "m": "voice/clips/b-baby-bounce-m.mp3",
+      "dur": 2.06
+    },
+    "b-footprints": {
+      "f": "voice/clips/b-footprints-f.mp3",
+      "m": "voice/clips/b-footprints-m.mp3",
+      "dur": 2.6
+    },
+    "b-dino-parade": {
+      "f": "voice/clips/b-dino-parade-f.mp3",
+      "m": "voice/clips/b-dino-parade-m.mp3",
+      "dur": 2.94
+    },
+    "c-owl": {
+      "f": "voice/clips/c-owl-f.mp3",
+      "m": "voice/clips/c-owl-m.mp3",
+      "dur": 2.09
+    },
+    "c-panda": {
+      "f": "voice/clips/c-panda-f.mp3",
+      "m": "voice/clips/c-panda-m.mp3",
+      "dur": 2.94
+    },
+    "c-zebra": {
+      "f": "voice/clips/c-zebra-f.mp3",
+      "m": "voice/clips/c-zebra-m.mp3",
+      "dur": 2.59
+    },
+    "c-penguin": {
+      "f": "voice/clips/c-penguin-f.mp3",
+      "m": "voice/clips/c-penguin-m.mp3",
+      "dur": 2.17
+    },
+    "c-fish": {
+      "f": "voice/clips/c-fish-f.mp3",
+      "m": "voice/clips/c-fish-m.mp3",
+      "dur": 2.51
+    },
+    "c-elephant": {
+      "f": "voice/clips/c-elephant-f.mp3",
+      "m": "voice/clips/c-elephant-m.mp3",
+      "dur": 2.06
+    },
+    "c-cat": {
+      "f": "voice/clips/c-cat-f.mp3",
+      "m": "voice/clips/c-cat-m.mp3",
+      "dur": 1.91
+    },
+    "c-whale": {
+      "f": "voice/clips/c-whale-f.mp3",
+      "m": "voice/clips/c-whale-m.mp3",
+      "dur": 2.36
+    },
+    "c-butterfly": {
+      "f": "voice/clips/c-butterfly-f.mp3",
+      "m": "voice/clips/c-butterfly-m.mp3",
+      "dur": 2.39
+    },
+    "d-happy-face": {
+      "f": "voice/clips/d-happy-face-f.mp3",
+      "m": "voice/clips/d-happy-face-m.mp3",
+      "dur": 3.02
+    },
+    "d-sun": {
+      "f": "voice/clips/d-sun-f.mp3",
+      "m": "voice/clips/d-sun-m.mp3",
+      "dur": 1.97
+    },
+    "d-moon-stars": {
+      "f": "voice/clips/d-moon-stars-f.mp3",
+      "m": "voice/clips/d-moon-stars-m.mp3",
+      "dur": 2.87
+    },
+    "d-ladybug": {
+      "f": "voice/clips/d-ladybug-f.mp3",
+      "m": "voice/clips/d-ladybug-m.mp3",
+      "dur": 2.71
+    },
+    "d-caterpillar": {
+      "f": "voice/clips/d-caterpillar-f.mp3",
+      "m": "voice/clips/d-caterpillar-m.mp3",
+      "dur": 2.19
+    },
+    "d-octopus": {
+      "f": "voice/clips/d-octopus-f.mp3",
+      "m": "voice/clips/d-octopus-m.mp3",
+      "dur": 2.58
+    },
+    "d-car": {
+      "f": "voice/clips/d-car-f.mp3",
+      "m": "voice/clips/d-car-m.mp3",
+      "dur": 2.29
+    },
+    "d-balloons": {
+      "f": "voice/clips/d-balloons-f.mp3",
+      "m": "voice/clips/d-balloons-m.mp3",
+      "dur": 2.16
+    }
+  },
+  "female": "af_heart",
+  "male": "am_onyx"
+}

@@ -1,0 +1,76 @@
+# peekaview
+
+High-contrast animated visuals for newborns. Open it on a TV or laptop, pick a session length, and it plays slow, bold scenes fullscreen: geometric patterns, cartoon dinosaurs, animals and friendly faces, with optional soft voice clips.
+
+Live demo: https://fffreire.github.io/peekaview/
+
+## Why high contrast
+
+Babies from birth to about 4 months see best at strong contrast: black, white and saturated primary colours, big simple shapes, faces and eyes. Fine detail, pastels and greys are hard for them to pick out. Every scene here sticks to a small palette of solid colours and one or two large subjects.
+
+## Safety rules the scenes follow
+
+- No flashing. Large areas never switch between light and dark faster than once every 3 seconds; big changes are crossfades or slides of at least 1 second.
+- Slow motion only: limited travel speed and rotation, sine easing, gentle bobbing and blinking.
+- Scenes fade through black between each other. No text on screen.
+- Sessions can end on a timer (5, 10 or 20 minutes), after which the screen settles to a dim resting picture.
+
+Screens are not a substitute for faces and play. Keep sessions short and stay with your baby.
+
+## Run locally
+
+`index.html` is self-contained apart from the voice clips. Serve the folder so the clips load:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/.
+
+Keys: right/left arrow next/previous scene, Space pause, V voices on/off, F fullscreen, Esc exit fullscreen.
+
+URL parameters:
+
+- `?scene=<id>` plays one scene on a loop (ids are in `scenes/*.js` and `LOOKS.md`, e.g. `b-trex-walk`).
+- `&autostart` skips the start screen.
+- `&dur=<seconds>` overrides how long each scene plays.
+- `&t=<seconds>` starts a pinned scene at that time.
+
+Example: http://localhost:8000/?scene=c-owl&autostart
+
+## Add a scene
+
+Scenes are plain JS files in `scenes/` that push objects onto `window.SCENES`. Read `CONTRACT.md` for the API and the visual rules, and `LOOKS.md` for each scene's colours. After editing, rebuild:
+
+```
+python3 build.py
+```
+
+`build.py` inlines the scenes and the voice manifest into `engine.html` and writes `index.html`.
+
+## Voice clips with your baby's name
+
+The bundled clips say "little one". Lines live in `voice/lines.json`; `{name}` marks where the name goes. To make your own clips you need Python 3, ffmpeg on your PATH, and the Kokoro TTS model files.
+
+```
+python3 -m venv tts-venv
+tts-venv/bin/pip install -r voice/requirements.txt
+mkdir tts-models
+curl -L -o tts-models/kokoro-v1.0.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
+curl -L -o tts-models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+```
+
+Generate all clips with a name, then rebuild:
+
+```
+tts-venv/bin/python voice/generate.py --name Ada
+python3 build.py
+```
+
+If the voice mispronounces the name, pass a phonetic spelling with `--say` (for example `--name Niamh --say Neev`). To redo only the lines that contain the name, add `--only-name`. To redo specific lines, use `--ids g-hi,c-owl`. If the models are somewhere else, use `--models DIR` or set `PEEKAVIEW_MODELS`.
+
+Each line is recorded in a female (`af_heart`) and a male (`am_onyx`) voice, and the player alternates between them.
+
+## License
+
+MIT
