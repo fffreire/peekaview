@@ -2879,7 +2879,7 @@ window.BABY = (function () {
     running = true; resting = false;
     voiceOn = document.getElementById('voiceOn').checked;
     if (V && voiceOn) { say('g-hi'); }
-    musicOn = musicOn && document.getElementById('musicOn').checked;
+    musicOn = document.getElementById('musicOn').checked;
     musicStart();
     endAt = minutes > 0 ? now() + minutes * 60 : 0;
     order = buildOrder();
