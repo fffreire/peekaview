@@ -44,7 +44,7 @@ rng(seed) (deterministic random -> () => 0..1). Never use Math.random in draw (f
 - No text, no numbers on screen.
 - Must handle any aspect ratio (phone portrait to 21:9 TV). Recompute geometry from w,h every frame or in setup.
 - Performance: < 4 ms per frame; no per-frame object allocation storms, no getImageData, no filters/shadows.
-- No audio.
+- No audio in scenes. Voice lines and background music are played by the engine.
 
 ## Checking your work
 - `node --check scenes/<file>.js` must pass.
