@@ -29,7 +29,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000/.
 
-Keys: right/left arrow next/previous scene, Space pause, V voices on/off, M music on/off, F fullscreen, Esc exit fullscreen.
+Keys: right/left arrow next/previous scene, Space pause, V voices on/off, M music on/off, S animal sounds on/off, F fullscreen, Esc exit fullscreen.
 
 URL parameters:
 
@@ -38,6 +38,7 @@ URL parameters:
 - `&dur=<seconds>` overrides how long each scene plays.
 - `&t=<seconds>` starts a pinned scene at that time.
 - `&music=0` turns the background music off.
+- `&sounds=0` turns the animal sounds off.
 
 Example: http://localhost:8000/?scene=c-owl&autostart
 
@@ -80,10 +81,16 @@ Quiet lullaby music (music box, bells, piano) plays under the visuals in a shuff
 
 All four tracks are CC0 (public domain) from OpenGameArt. Titles, authors and sources are in `music/CREDITS.md`.
 
+## Sounds
+
+Nine scenes have a short, real recorded sound (owl, cat, elephant, whale, fish bubbles, octopus bubbles, a toy car horn, and baby chicks for the baby dinosaurs). Each plays twice per scene, never over a voice line, and the music ducks while it plays. Every sound is 1 to 3 seconds, filtered, faded, and normalized to about -24 LUFS or quieter (true peak -8 dB or lower), then played at volume 0.6, so it stays under the voice lines. Turn them off with the "Animal sounds" checkbox, the S key or `?sounds=0`.
+
+All sounds are CC0 from Freesound and Wikimedia Commons. Titles, authors and sources are in `sounds/CREDITS.md`.
+
 ## Contributing
 
 Because peekaview is made for babies, every pull request is reviewed and approved by the maintainer before it merges, to keep it safe and free of tracking. See CONTRIBUTING.md for how to add a scene and the privacy rules.
 
 ## License
 
-The code is MIT. The music in `music/` keeps its own license (CC0, see `music/CREDITS.md`).
+The code is MIT. The audio in `music/` and `sounds/` keeps its own license (CC0, see `music/CREDITS.md` and `sounds/CREDITS.md`).
